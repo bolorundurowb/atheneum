@@ -88,6 +88,7 @@ export class TabsPage implements OnInit {
       },
       handler: () => {
         this.isManualIsbnModalVisible = true;
+        this.changeDetector.detectChanges();
       }
     },
     {
@@ -97,6 +98,7 @@ export class TabsPage implements OnInit {
       },
       handler: () => {
         this.isManualBookModalVisible = true;
+        this.changeDetector.detectChanges();
       }
     },
     {
