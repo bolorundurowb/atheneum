@@ -495,7 +495,9 @@ export class TabsPage implements OnInit {
     this.lookupTimer = setInterval(() => {
       index = (index + 1) % this.isbnSources.length;
       this.currentLookupSource = this.isbnSources[index];
+      this.changeDetector.detectChanges();
     }, 800);
+    this.changeDetector.detectChanges();
   }
 
   stopLookupIndicator() {
@@ -505,6 +507,7 @@ export class TabsPage implements OnInit {
     }
 
     this.isLookingUpIsbn = false;
+    this.changeDetector.detectChanges();
   }
 
   async requestPermissions(): Promise<boolean> {
