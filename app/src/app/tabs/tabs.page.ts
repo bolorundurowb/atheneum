@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { BookService, NotificationService } from '../services';
 import { BarcodeScanner } from '@capacitor-mlkit/barcode-scanning';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
@@ -66,6 +66,7 @@ export interface ManualIsbnPayload {
   ]
 })
 export class TabsPage implements OnInit {
+  private changeDetector = inject(ChangeDetectorRef);
   private bookService = inject(BookService);
   private notificationService = inject(NotificationService);
   private alertController = inject(AlertController);
@@ -87,6 +88,7 @@ export class TabsPage implements OnInit {
       },
       handler: () => {
         this.isManualIsbnModalVisible = true;
+        this.changeDetector.detectChanges();
       }
     },
     {
@@ -96,6 +98,7 @@ export class TabsPage implements OnInit {
       },
       handler: () => {
         this.isManualBookModalVisible = true;
+        this.changeDetector.detectChanges();
       }
     },
     {
